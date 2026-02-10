@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Petualangan Pecahan - Membandingkan & Mengurutkan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .story-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 3px dashed #d63031;
+        }
+
+        .story-box h3 {
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+
+        .fraction-display {
+            display: inline-block;
+            text-align: center;
+            margin: 10px;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .fraction-display .numerator {
+            border-bottom: 3px solid #000;
+            padding-bottom: 5px;
+            color: #e74c3c;
+        }
+
+        .fraction-display .denominator {
+            padding-top: 5px;
+            color: #3498db;
+        }
+
+        .game-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            background: #f8f9fa;
+            color: #2d3436;
+            border: 2px solid #dfe6e9;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option-btn.correct {
+            background: #00b894;
+            color: white;
+            border-color: #00b894;
+        }
+
+        .option-btn.wrong {
+            background: #d63031;
+            color: white;
+            border-color: #d63031;
+        }
+
+        .score-board {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .comparison-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 2em;
+        }
+
+        .rules-box {
+            background: #e8f5e9;
+            border: 3px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .rules-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .tips-box {
+            background: #fff3e0;
+            border: 3px solid #ff9800;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .tips-box h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+
+        .homework-section {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .homework-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .homework-question {
+            background: white;
+            color: #2d3436;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.1em;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .highlight-box {
+            background: #00b894;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .example-box {
+            background: #ffeaa7;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #fdcb6e;
+        }
+
+        .step-box {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            .container {
+                padding: 15px;
+            }
+            .fraction-display {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 PETUALANGAN PECAHAN</h1>
+        <p class="subtitle">Membandingkan & Mengurutkan Pecahan - Level 3 SD</p>
+
+        <!-- SECTION 1: REVIEW PECAHAN -->
+        <div class="section">
+            <h2>📚 Ayo Ingat Lagi!</h2>
+            
+            <div class="game-card">
+                <h3>🔍 Bagian-Bagian Pecahan</h3>
+                <div class="comparison-box">
+                    <div class="fraction-display">
+                        <div class="numerator">5</div>
+                        <div class="denominator">8</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin: 15px 0; font-size: 1.1em;">
+                    <p style="margin: 10px 0;">
+                        <strong style="color: #e74c3c;">Angka 5 (di ATAS)</strong> = <strong>PEMBILANG</strong><br>
+                        <small>(Menunjukkan bagian yang DIAMBIL/DIARSIR)</small>
+                    </p>
+                    <p style="margin: 10px 0;">
+                        <strong style="color: #3498db;">Angka 8 (di BAWAH)</strong> = <strong>PENYEBUT</strong><br>
+                        <small>(Menunjukkan SEMUA bagian)</small>
+                    </p>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h3>💡 Cara Mudah Mengingat:</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    ✓ <strong>PEMBILANG</strong> = yang di <strong>ATAS</strong> = bagian yang kita <strong>AMBIL</strong><br>
+                    ✓ <strong>PENYEBUT</strong> = yang di <strong>BAWAH</strong> = <strong>SEMUA</strong> bagian
+                </p>
+            </div>
+        </div>
+
+        <!-- SECTION 2: MEMBANDINGKAN - PENYEBUT SAMA -->
+        <div class="section">
+            <h2>🍕 MEMBANDINGKAN PECAHAN (Penyebut SAMA)</h2>
+            
+            <div class="story-box">
+                <h3>📖 Cerita: Pizza Party!</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    Andi dan Budi beli pizza yang SAMA BESAR.<br>
+                    Pizza dipotong jadi <strong>8 bagian</strong>.<br><br>
+                    🍕 Andi makan: <strong>3 potong</strong> → <strong>3/8</strong><br>
+                    🍕 Budi makan: <strong>5 potong</strong> → <strong>5/8</strong><br><br>
+                    <strong style="color: #d63031;">❓ Siapa yang makan lebih banyak?</strong>
+                </p>
+            </div>
+
+            <div class="rules-box">
+                <h3>📏 ATURAN PENTING #1</h3>
+                <div class="highlight-box">
+                    Kalau PENYEBUT SAMA → Bandingkan PEMBILANG saja!
+                </div>
+
+                <div class="comparison-box">
+                    <div class="fraction-display">
+                        <div class="numerator">3</div>
+                        <div class="denominator">8</div>
+                    </div>
+                    <span style="margin: 0 20px; font-size: 1.5em;">VS</span>
+                    <div class="fraction-display">
+                        <div class="numerator">5</div>
+                        <div class="denominator">8</div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <p style="font-size: 1.2em; text-align: center; line-height: 2;">
+                        Penyebut sama-sama <strong>8</strong> ✓<br>
+                        Jadi bandingkan pembilang: <strong style="color: #e74c3c;">3</strong> vs <strong style="color: #e74c3c;">5</strong><br>
+                        Karena <strong>3 &lt; 5</strong><br>
+                        Maka: <strong>3/8 &lt; 5/8</strong><br><br>
+                        <span style="background: #00b894; color: white; padding: 10px; display: inline-block; border-radius: 8px;">
+                            ✓ Budi makan lebih banyak!
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h3>💡 Mengapa Begitu?</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    Karena pizza dipotong dengan <strong>ukuran sama</strong> (sama-sama 8 bagian).<br>
+                    Jadi yang penting: <strong>siapa dapat lebih BANYAK potong!</strong><br><br>
+                    <strong>Contoh lain:</strong><br>
+                    Kalau kamu dapat 2 permen dan temanmu dapat 5 permen (ukuran permennya sama), 
+                    siapa yang lebih banyak? Ya temanmu! Sama seperti pecahan! 😊
+                </p>
+            </div>
+        </div>
+
+        <!-- GAME 1 -->
+        <div class="section" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white;">
+            <h2 style="color: white;">🎮 GAME 1: Lomba Makan Burger!</h2>
+            
+            <div id="game1-container">
+                <div style="background: white; color: #2d3436; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: #0984e3;">🍔 Situasi:</h3>
+                    <p style="font-size: 1.1em; line-height: 1.8;">
+                        Ada 3 anak: Amir, Bella, Citra<br>
+                        Mereka makan burger yang <strong>SAMA BESAR</strong><br>
+                        Burger dipotong jadi <strong>10 bagian</strong>
+                    </p>
+                    <div style="margin: 20px 0; font-size: 1.1em;">
+                        <p>🧒 Amir makan: <strong>4/10</strong></p>
+                        <p>👧 Bella makan: <strong>7/10</strong></p>
+                        <p>👧 Citra makan: <strong>5/10</strong></p>
+                    </div>
+                </div>
+
+                <div class="score-board" id="game1-score">
+                    Skor: <span id="game1-points">0</span> / 3
+                </div>
+
+                <div class="game-card" id="question1">
+                    <h3>❓ Level 1: Siapa yang makan PALING BANYAK?</h3>
+                    <button class="option-btn" onclick="checkAnswer(1, 'wrong')">Amir (4/10)</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'correct')">Bella (7/10)</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'wrong')">Citra (5/10)</button>
+                    <div id="feedback1" class="hidden" style="margin-top: 20px; padding: 15px; border-radius: 8px;"></div>
+                </div>
+
+                <div class="game-card hidden" id="question2">
+                    <h3>❓ Level 2: Urutkan dari yang PALING SEDIKIT!</h3>
+                    <button class="option-btn" onclick="checkAnswer(2, 'correct')">4/10, 5/10, 7/10</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 'wrong')">7/10, 5/10, 4/10</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 'wrong')">5/10, 4/10, 7/10</button>
+                    <div id="feedback2" class="hidden" style="margin-top: 20px; padding: 15px; border-radius: 8px;"></div>
+                </div>
+
+                <div class="game-card hidden" id="question3">
+                    <h3>❓ Level 3 BONUS: Berapa SELISIH Bella dan Amir?</h3>
+                    <button class="option-btn" onclick="checkAnswer(3, 'wrong')">2/10</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 'correct')">3/10</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 'wrong')">4/10</button>
+                    <div id="feedback3" class="hidden" style="margin-top: 20px; padding: 15px; border-radius: 8px;"></div>
+                </div>
+
+                <div class="hidden" id="game1-complete" style="text-align: center; padding: 30px; background: white; border-radius: 15px; margin-top: 20px;">
+                    <h2 style="color: #00b894;">🎉 HEBAT! GAME 1 SELESAI!</h2>
+                    <p style="font-size: 1.3em; color: #2d3436; margin: 20px 0;">
+                        Kamu sudah paham cara membandingkan pecahan yang penyebutnya sama!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: MEMBANDINGKAN - PEMBILANG SAMA -->
+        <div class="section">
+            <h2>🍰 MEMBANDINGKAN PECAHAN (Pembilang SAMA)</h2>
+            
+            <div class="story-box">
+                <h3>📖 Cerita: Berbagi Kue!</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    Dina dan Rina punya kue yang <strong>SAMA BESAR</strong>.<br><br>
+                    🍰 Kue Dina dipotong jadi <strong>4 bagian</strong>. Dia dapat <strong>1 potong</strong> → <strong>1/4</strong><br>
+                    🍰 Kue Rina dipotong jadi <strong>8 bagian</strong>. Dia dapat <strong>1 potong</strong> → <strong>1/8</strong><br><br>
+                    <strong style="color: #d63031;">❓ Siapa yang dapat kue lebih banyak?</strong>
+                </p>
+            </div>
+
+            <div class="rules-box">
+                <h3>📏 ATURAN PENTING #2</h3>
+                <div class="highlight-box">
+                    Kalau PEMBILANG SAMA → Bandingkan PENYEBUT!<br>
+                    TAPI... Penyebut LEBIH BESAR = Pecahan LEBIH KECIL!
+                </div>
+
+                <div class="comparison-box">
+                    <div class="fraction-display">
+                        <div class="numerator">1</div>
+                        <div class="denominator">4</div>
+                    </div>
+                    <span style="margin: 0 20px; font-size: 1.5em;">VS</span>
+                    <div class="fraction-display">
+                        <div class="numerator">1</div>
+                        <div class="denominator">8</div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <p style="font-size: 1.2em; text-align: center; line-height: 2;">
+                        Pembilang sama-sama <strong>1</strong> ✓<br>
+                        Jadi bandingkan penyebut: <strong style="color: #3498db;">4</strong> vs <strong style="color: #3498db;">8</strong><br>
+                        Karena <strong>4 &lt; 8</strong><br>
+                        Tapi... <strong style="color: #d63031;">KEBALIK!</strong><br>
+                        Maka: <strong>1/4 &gt; 1/8</strong><br><br>
+                        <span style="background: #00b894; color: white; padding: 10px; display: inline-block; border-radius: 8px;">
+                            ✓ Dina dapat lebih banyak!
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h3>💡 Kok Kebalik? Ini Rahasianya!</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    Bayangkan kamu punya 1 pizza:<br><br>
+                    🍕 <strong>Dipotong 4:</strong> Setiap potong BESAR<br>
+                    🍕 <strong>Dipotong 8:</strong> Setiap potong KECIL<br><br>
+                    Jadi: Semakin BANYAK dipotong → Setiap potong semakin KECIL!<br><br>
+                    <strong>Rumus Mudah:</strong><br>
+                    <span style="background: #e74c3c; color: white; padding: 10px; display: inline-block; border-radius: 8px;">
+                        Penyebut BESAR = Potongan KECIL
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <!-- GAME 2 -->
+        <div class="section" style="background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%); color: white;">
+            <h2 style="color: white;">🎮 GAME 2: Detektif Pecahan!</h2>
+            
+            <div id="game2-container">
+                <div style="background: white; color: #2d3436; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: #e84393;">🔍 Misi: Tentukan mana yang LEBIH BESAR!</h3>
+                    <p style="font-size: 1.1em;">
+                        Gunakan aturan yang sudah kamu pelajari!
+                    </p>
+                </div>
+
+                <div class="score-board" id="game2-score">
+                    Skor: <span id="game2-points">0</span> / 5
+                </div>
+
+                <div class="game-card" id="g2-q1">
+                    <h3>❓ Soal 1: Mana yang lebih besar?</h3>
+                    <div class="comparison-box">
+                        <div class="fraction-display">
+                            <div class="numerator">6</div>
+                            <div class="denominator">10</div>
+                        </div>
+                        <span style="margin: 0 20px;">VS</span>
+                        <div class="fraction-display">
+                            <div class="numerator">8</div>
+                            <div class="denominator">10</div>
+                        </div>
+                    </div>
+                    <button class="option-btn" onclick="checkGame2(1, 'wrong')">6/10</button>
+                    <button class="option-btn" onclick="checkGame2(1, 'correct')">8/10</button>
+                    <button class="option-btn" onclick="checkGame2(1, 'wrong')">Sama besar</button>
+                    <div id="g2-feedback1" class="hidden"></div>
+                </div>
+
+                <div class="game-card hidden" id="g2-q2">
+                    <h3>❓ Soal 2: Mana yang lebih besar?</h3>
+                    <div class="comparison-box">
+                        <div class="fraction-display">
+                            <div class="numerator">1</div>
+                            <div class="denominator">3</div>
+                        </div>
+                        <span style="margin: 0 20px;">VS</span>
+                        <div class="fraction-display">
+                            <div class="numerator">1</div>
+                            <div class="denominator">5</div>
+                        </div>
+                    </div>
+                    <button class="option-btn" onclick="checkGame2(2, 'correct')">1/3</button>
+                    <button class="option-btn" onclick="checkGame2(2, 'wrong')">1/5</button>
+                    <button class="option-btn" onclick="checkGame2(2, 'wrong')">Sama besar</button>
+                    <div id="g2-feedback2" class="hidden"></div>
+                </div>
+
+                <div class="game-card hidden" id="g2-q3">
+                    <h3>❓ Soal 3: Mana yang lebih kecil?</h3>
+                    <div class="comparison-box">
+                        <div class="fraction-display">
+                            <div class="numerator">5</div>
+                            <div class="denominator">9</div>
+                        </div>
+                        <span style="margin: 0 20px;">VS</span>
+                        <div class="fraction-display">
+                            <div class="numerator">7</div>
+                            <div class="denominator">9</div>
+                        </div>
+                    </div>
+                    <button class="option-btn" onclick="checkGame2(3, 'correct')">5/9</button>
+                    <button class="option-btn" onclick="checkGame2(3, 'wrong')">7/9</button>
+                    <button class="option-btn" onclick="checkGame2(3, 'wrong')">Sama besar</button>
+                    <div id="g2-feedback3" class="hidden"></div>
+                </div>
+
+                <div class="game-card hidden" id="g2-q4">
+                    <h3>❓ Soal 4: Mana yang lebih besar?</h3>
+                    <div class="comparison-box">
+                        <div class="fraction-display">
+                            <div class="numerator">1</div>
+                            <div class="denominator">6</div>
+                        </div>
+                        <span style="margin: 0 20px;">VS</span>
+                        <div class="fraction-display">
+                            <div class="numerator">1</div>
+                            <div class="denominator">8</div>
+                        </div>
+                    </div>
+                    <button class="option-btn" onclick="checkGame2(4, 'correct')">1/6</button>
+                    <button class="option-btn" onclick="checkGame2(4, 'wrong')">1/8</button>
+                    <button class="option-btn" onclick="checkGame2(4, 'wrong')">Sama besar</button>
+                    <div id="g2-feedback4" class="hidden"></div>
+                </div>
+
+                <div class="game-card hidden" id="g2-q5">
+                    <h3>❓ Soal 5 BONUS: Urutkan dari TERKECIL ke TERBESAR!</h3>
+                    <p style="text-align: center; font-size: 1.3em; margin: 15px 0;">
+                        <strong>4/11, 8/11, 2/11</strong>
+                    </p>
+                    <button class="option-btn" onclick="checkGame2(5, 'correct')">2/11, 4/11, 8/11</button>
+                    <button class="option-btn" onclick="checkGame2(5, 'wrong')">8/11, 4/11, 2/11</button>
+                    <button class="option-btn" onclick="checkGame2(5, 'wrong')">4/11, 2/11, 8/11</button>
+                    <div id="g2-feedback5" class="hidden"></div>
+                </div>
+
+                <div class="hidden" id="game2-complete" style="text-align: center; padding: 30px; background: white; border-radius: 15px; margin-top: 20px;">
+                    <h2 style="color: #00b894;">🎉 LUAR BIASA! SEMUA GAME SELESAI!</h2>
+                    <p style="font-size: 1.3em; color: #2d3436; margin: 20px 0;">
+                        Kamu sudah jadi MASTER membandingkan pecahan!<br>
+                        Sekarang saatnya... <strong>PEKERJAAN RUMAH!</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: MENGURUTKAN -->
+        <div class="section">
+            <h2>🎯 MENGURUTKAN PECAHAN</h2>
+            
+            <div class="rules-box">
+                <h3>📋 Langkah-Langkah Mengurutkan:</h3>
+                <div class="step-box">
+                    <strong>Langkah 1:</strong> Lihat apakah penyebut SAMA atau pembilang SAMA
+                </div>
+                <div class="step-box">
+                    <strong>Langkah 2 (Kalau penyebut SAMA):</strong><br>
+                    Urutkan dari pembilang (kecil ke besar atau besar ke kecil)
+                </div>
+                <div class="step-box">
+                    <strong>Langkah 2 (Kalau pembilang SAMA):</strong><br>
+                    Ingat! Penyebut BESAR = Pecahan KECIL
+                </div>
+            </div>
+
+            <div class="game-card">
+                <h3>📝 Contoh Mengurutkan:</h3>
+                <p style="font-size: 1.2em; margin: 15px 0;">
+                    <strong>Soal:</strong> Urutkan dari TERKECIL ke TERBESAR: <strong>6/10, 8/10, 4/10</strong>
+                </p>
+                <div class="example-box">
+                    <div class="step-box">
+                        <strong>Langkah 1:</strong> Cek penyebut → Sama-sama 10 ✓
+                    </div>
+                    <div class="step-box">
+                        <strong>Langkah 2:</strong> Bandingkan pembilang: 6, 8, 4
+                    </div>
+                    <div class="step-box">
+                        <strong>Langkah 3:</strong> Urutkan dari kecil: 4, 6, 8
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Jawaban: 4/10, 6/10, 8/10</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOMEWORK -->
+        <div class="homework-section">
+            <h2>📚 PEKERJAAN RUMAH - 5 SOAL</h2>
+            <p style="font-size: 1.1em; margin-bottom: 20px;">
+                Kerjakan dengan teliti! Gunakan semua yang sudah kamu pelajari! 💪
+            </p>
+
+            <div class="homework-question">
+                <h3>Soal 1</h3>
+                <p>Bandingkan pecahan berikut dengan tanda &lt; atau &gt; atau =</p>
+                <div class="comparison-box" style="font-size: 1.5em;">
+                    <div class="fraction-display">
+                        <div class="numerator">3</div>
+                        <div class="denominator">7</div>
+                    </div>
+                    <input type="text" class="input-answer" id="hw1" placeholder="Tulis <, >, atau =" style="width: 80px; text-align: center;">
+                    <div class="fraction-display">
+                        <div class="numerator">5</div>
+                        <div class="denominator">7</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="homework-question">
+                <h3>Soal 2</h3>
+                <p>Bandingkan pecahan berikut dengan tanda &lt; atau &gt; atau =</p>
+                <div class="comparison-box" style="font-size: 1.5em;">
+                    <div class="fraction-display">
+                        <div class="numerator">1</div>
+                        <div class="denominator">4</div>
+                    </div>
+                    <input type="text" class="input-answer" id="hw2" placeholder="Tulis <, >, atau =" style="width: 80px; text-align: center;">
+                    <div class="fraction-display">
+                        <div class="numerator">1</div>
+                        <div class="denominator">8</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="homework-question">
+                <h3>Soal 3</h3>
+                <p>Urutkan pecahan berikut dari yang TERKECIL ke TERBESAR!</p>
+                <p style="font-size: 1.3em; text-align: center; margin: 15px 0;">
+                    <strong>4/11, 8/11, 2/11</strong>
+                </p>
+                <input type="text" class="input-answer" id="hw3" placeholder="Contoh: 2/11, 4/11, 8/11">
+            </div>
+
+            <div class="homework-question">
+                <h3>Soal 4</h3>
+                <p>Tiga anak berbagi pizza yang sama besar (dipotong 10 bagian):</p>
+                <ul style="font-size: 1.1em; margin: 10px 0; padding-left: 20px;">
+                    <li>Andi: 3/10</li>
+                    <li>Budi: 6/10</li>
+                    <li>Citra: 5/10</li>
+                </ul>
+                <p><strong>Siapa yang makan paling SEDIKIT?</strong></p>
+                <input type="text" class="input-answer" id="hw4" placeholder="Tulis nama anak">
+            </div>
+
+            <div class="homework-question">
+                <h3>Soal 5</h3>
+                <p>Dina memiliki tali sepanjang 7/12 meter. Rina memiliki tali sepanjang 4/12 meter.</p>
+                <p><strong>a) Siapa yang talinya lebih panjang?</strong></p>
+                <input type="text" class="input-answer" id="hw5a" placeholder="Tulis nama">
+                <p style="margin-top: 15px;"><strong>b) Berapa SELISIH panjang tali mereka? (dalam pecahan)</strong></p>
+                <input type="text" class="input-answer" id="hw5b" placeholder="Contoh: 3/12">
+            </div>
+
+            <button class="btn btn-success" onclick="checkHomework()" style="width: 100%; margin-top: 20px; font-size: 1.3em;">
+                ✅ CEK JAWABAN PR
+            </button>
+
+            <div id="hw-result" class="hidden" style="margin-top: 20px; padding: 20px; background: white; border-radius: 10px; color: #2d3436;"></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #764ba2;">Selamat Belajar! 📚</h3>
+            <p style="color: #2d3436; font-size: 1.1em;">
+                Latihan membuat sempurna!<br>
+                Kalau ada yang belum paham, baca lagi materinya ya! 💪
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let game1Score = 0;
+        let game2Score = 0;
+
+        function checkAnswer(questionNum, answer) {
+            const feedbackDiv = document.getElementById('feedback' + questionNum);
+            const allButtons = document.querySelectorAll('#question' + questionNum + ' .option-btn');
+            
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.onclick.toString().includes(answer)) {
+                    btn.classList.add(answer);
+                }
+            });
+
+            if (answer === 'correct') {
+                game1Score++;
+                feedbackDiv.innerHTML = `
+                    <div style="background: #00b894; color: white; padding: 15px; border-radius: 8px;">
+                        <h3>✅ BENAR!</h3>
+                        ${getFeedbackText(questionNum)}
+                    </div>
+                `;
+            } else {
+                feedbackDiv.innerHTML = `
+                    <div style="background: #d63031; color: white; padding: 15px; border-radius: 8px;">
+                        <h3>❌ Belum Tepat!</h3>
+                        <p>Coba ingat lagi aturannya ya! 😊</p>
+                    </div>
+                `;
+            }
+
+            feedbackDiv.classList.remove('hidden');
+            document.getElementById('game1-points').textContent = game1Score;
+
+            setTimeout(() => {
+                if (questionNum < 3) {
+                    document.getElementById('question' + (questionNum + 1)).classList.remove('hidden');
+                } else {
+                    document.getElementById('game1-complete').classList.remove('hidden');
+                }
+            }, 2000);
+        }
+
+        function getFeedbackText(questionNum) {
+            const feedback = {
+                1: '<p>Penyebut sama (10), jadi bandingkan pembilang: 7 adalah yang terbesar!</p>',
+                2: '<p>Urutkan pembilang dari kecil: 4, 5, 7 → Jadi: 4/10, 5/10, 7/10</p>',
+                3: '<p>Selisih = 7/10 - 4/10 = 3/10 (kurangi pembilangnya!)</p>'
+            };
+            return feedback[questionNum];
+        }
+
+        function checkGame2(questionNum, answer) {
+            const feedbackDiv = document.getElementById('g2-feedback' + questionNum);
+            const allButtons = document.querySelectorAll('#g2-q' + questionNum + ' .option-btn');
+            
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.onclick.toString().includes(answer)) {
+                    btn.classList.add(answer);
+                }
+            });
+
+            if (answer === 'correct') {
+                game2Score++;
+                feedbackDiv.innerHTML = `
+                    <div style="background: #00b894; color: white; padding: 15px; border-radius: 8px;">
+                        <h3>✅ SEMPURNA!</h3>
+                        ${getGame2FeedbackText(questionNum)}
+                    </div>
+                `;
+            } else {
+                feedbackDiv.innerHTML = `
+                    <div style="background: #d63031; color: white; padding: 15px; border-radius: 8px;">
+                        <h3>❌ Coba Lagi!</h3>
+                        <p>Ingat aturannya: penyebut sama → bandingkan pembilang, pembilang sama → penyebut besar = pecahan kecil!</p>
+                    </div>
+                `;
+            }
+
+            feedbackDiv.classList.remove('hidden');
+            document.getElementById('game2-points').textContent = game2Score;
+
+            setTimeout(() => {
+                if (questionNum < 5) {
+                    document.getElementById('g2-q' + (questionNum + 1)).classList.remove('hidden');
+                } else {
+                    document.getElementById('game2-complete').classList.remove('hidden');
+                }
+            }, 2000);
+        }
+
+        function getGame2FeedbackText(questionNum) {
+            const feedback = {
+                1: '<p>Penyebut sama (10), bandingkan pembilang: 8 &gt; 6</p>',
+                2: '<p>Pembilang sama (1), penyebut 3 &lt; 5, jadi 1/3 &gt; 1/5</p>',
+                3: '<p>Penyebut sama (9), pembilang 5 &lt; 7, jadi 5/9 lebih kecil</p>',
+                4: '<p>Pembilang sama (1), penyebut 6 &lt; 8, jadi 1/6 &gt; 1/8</p>',
+                5: '<p>Penyebut sama (11), urutkan pembilang: 2, 4, 8</p>'
+            };
+            return feedback[questionNum];
+        }
+
+        function checkHomework() {
+            const answers = {
+                hw1: '<',
+                hw2: '>',
+                hw3: '2/11, 4/11, 8/11',
+                hw4: 'andi',
+                hw5a: 'dina',
+                hw5b: '3/12'
+            };
+
+            let score = 0;
+            let feedback = '<h3>Hasil PR Kamu:</h3><ul style="text-align: left; font-size: 1.1em; line-height: 1.8;">';
+
+            const hw1 = document.getElementById('hw1').value.trim();
+            if (hw1 === answers.hw1) {
+                score++;
+                feedback += '<li>✅ Soal 1: BENAR! (3/7 &lt; 5/7)</li>';
+            } else {
+                feedback += '<li>❌ Soal 1: Salah. Jawaban: &lt; (karena penyebut sama, bandingkan pembilang: 3 &lt; 5)</li>';
+            }
+
+            const hw2 = document.getElementById('hw2').value.trim();
+            if (hw2 === answers.hw2) {
+                score++;
+                feedback += '<li>✅ Soal 2: BENAR! (1/4 &gt; 1/8)</li>';
+            } else {
+                feedback += '<li>❌ Soal 2: Salah. Jawaban: &gt; (pembilang sama, penyebut 4 lebih kecil dari 8, jadi 1/4 lebih besar)</li>';
+            }
+
+            const hw3 = document.getElementById('hw3').value.trim();
+            if (hw3 === answers.hw3) {
+                score++;
+                feedback += '<li>✅ Soal 3: BENAR!</li>';
+            } else {
+                feedback += '<li>❌ Soal 3: Salah. Jawaban: 2/11, 4/11, 8/11 (penyebut sama, urutkan pembilang dari kecil)</li>';
+            }
+
+            const hw4 = document.getElementById('hw4').value.trim().toLowerCase();
+            if (hw4 === answers.hw4) {
+                score++;
+                feedback += '<li>✅ Soal 4: BENAR! (Andi: 3/10 paling kecil)</li>';
+            } else {
+                feedback += '<li>❌ Soal 4: Salah. Jawaban: Andi (karena 3/10 &lt; 5/10 &lt; 6/10)</li>';
+            }
+
+            const hw5a = document.getElementById('hw5a').value.trim().toLowerCase();
+            const hw5b = document.getElementById('hw5b').value.trim();
+            if (hw5a === answers.hw5a) {
+                score += 0.5;
+                feedback += '<li>✅ Soal 5a: BENAR! (Dina lebih panjang)</li>';
+            } else {
+                feedback += '<li>❌ Soal 5a: Salah. Jawaban: Dina (7/12 &gt; 4/12)</li>';
+            }
+
+            if (hw5b === answers.hw5b) {
+                score += 0.5;
+                feedback += '<li>✅ Soal 5b: BENAR! (7/12 - 4/12 = 3/12)</li>';
+            } else {
+                feedback += '<li>❌ Soal 5b: Salah. Jawaban: 3/12 (kurangi pembilangnya: 7 - 4 = 3)</li>';
+            }
+
+            feedback += '</ul>';
+
+            const percentage = (score / 5) * 100;
+            let grade = '';
+            let message = '';
+
+            if (percentage === 100) {
+                grade = '🏆 A+ SEMPURNA!';
+                message = 'LUAR BIASA! Kamu MASTER Pecahan!';
+            } else if (percentage >= 80) {
+                grade = '⭐ A - Sangat Baik!';
+                message = 'Hebat! Kamu hampir sempurna!';
+            } else if (percentage >= 60) {
+                grade = '👍 B - Baik!';
+                message = 'Bagus! Masih ada yang perlu diperbaiki!';
+            } else {
+                grade = '📚 C - Cukup';
+                message = 'Ayo belajar lagi! Kamu pasti bisa!';
+            }
+
+            const resultDiv = document.getElementById('hw-result');
+            resultDiv.innerHTML = `
+                <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); border-radius: 10px; margin-bottom: 20px;">
+                    <h2 style="color: #d63031; font-size: 2em;">${grade}</h2>
+                    <p style="font-size: 1.5em; margin: 10px 0;"><strong>Nilai: ${score} / 5</strong></p>
+                    <p style="font-size: 1.2em;">${message}</p>
+                </div>
+                ${feedback}
+                <div style="margin-top: 20px; padding: 15px; background: #74b9ff; border-radius: 8px;">
+                    <p style="font-size: 1.1em;"><strong>💡 Tips:</strong> Kalau ada yang salah, baca lagi materinya dan coba lagi ya!</p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
